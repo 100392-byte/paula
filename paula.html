@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Cápsula Digital - Max</title>
+    <style>
+        body {
+            margin: 0;
+            background-color: #050505;
+            color: #00ff41;
+            font-family: 'Courier New', monospace;
+            overflow: hidden;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Fondo estilo Hacker */
+        #bg {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(180deg, rgba(0, 255, 65, 0.05) 1px, transparent 1px),
+                        linear-gradient(90deg, rgba(0, 255, 65, 0.05) 1px, transparent 1px);
+            background-size: 20px 20px;
+            z-index: -1;
+        }
+
+        /* Personaje Guardián */
+        #guardian {
+            position: fixed;
+            width: 100px;
+            height: auto;
+            pointer-events: none; /* VITAL: permite hacer clic a través de él */
+            z-index: 9999;
+            transform: translate(-50%, -50%); /* Centra la imagen en la punta del cursor */
+            will-change: top, left;
+        }
+
+        /* El Cofre */
+        #cofre {
+            width: 250px;
+            cursor: pointer;
+            transition: 0.3s;
+            filter: drop-shadow(0 0 10px #00ff41);
+        }
+
+        #cofre:hover {
+            transform: scale(1.1);
+            filter: drop-shadow(0 0 25px #00f2ff);
+        }
+
+        /* Ventana Modal */
+        #modal {
+            display: none;
+            position: fixed;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            background: rgba(0, 20, 0, 0.95);
+            border: 3px solid #00ff41;
+            padding: 30px;
+            text-align: center;
+            z-index: 10000;
+            box-shadow: 0 0 50px rgba(0, 255, 65, 0.5);
+        }
+
+        #tesoro-img {
+            width: 300px;
+            margin: 20px 0;
+            border: 2px solid #fff;
+        }
+
+        button {
+            background: #00ff41;
+            border: none;
+            padding: 10px 20px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="bg"></div>
+    
+    <img src="guardian.png" id="guardian">
+    
+    <div id="contenedor" style="text-align: center;">
+        <img src="cofre.png" id="cofre" onclick="abrir()">
+        <h2 style="text-shadow: 0 0 10px #00ff41;">SISTEMA PROTEGIDO</h2>
+    </div>
+
+    <div id="modal">
+        <h1>¡ACCESO CONCEDIDO!</h1>
+        <p>Bienvenido, Agente <strong>Max</strong></p>
+        <img src="tesoro.gif" id="tesoro-img">
+        <br>
+        <button onclick="cerrar()">CERRAR ENCRIPTACIÓN</button>
+    </div>
+
+    <script>
+        const guardian = document.getElementById('guardian');
+        const modal = document.getElementById('modal');
+
+        // Movimiento fluido del Guardián
+        document.addEventListener('mousemove', (e) => {
+            guardian.style.left = e.clientX + 'px';
+            guardian.style.top = e.clientY + 'px';
+        });
+
+        function abrir() {
+            modal.style.display = 'block';
+        }
+
+        function cerrar() {
+            modal.style.display = 'none';
+        }
+    </script>
+</body>
+</html>
